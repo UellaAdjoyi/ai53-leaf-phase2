@@ -88,11 +88,18 @@ Fill each row from its own `summary.json`. Use the file from the CURRENT report 
 
 | Batch | Reference mean (`reference_mean`) | Batch mean (`current_mean`) | Method | Score | Threshold | Result (`DRIFT` or `NO DRIFT`) |
 | --- | --- | --- | --- | --- | --- | --- |
-| `CURRENT` | | | | | | |
-| `SHIFTED` | | | | | | |
+| `CURRENT` |0.4724440528104574 |0.47574189751633994 |K-S p_value |0.8079631540901643 |0.05 | NO DRIFT|
+| `SHIFTED` |0.4724440528104574 |0.16466240836601304 |K-S p_value |1.6911233892144742e-17 | 0.05 |DRIFT |
 
-- Final full test count:
+- Final full test count: 30
 
 ### Question 5 · Explanation
 
 Answer:
+For the CURRENT batch, the p-value is 0.8079631540901643, which is much higher than the threshold of 0.05. Since the p-value is greater than the threshold, there is not enough evidence to conclude that the current data distribution differs from the reference distribution. Therefore, the result is NO DRIFT.
+
+For the SHIFTED batch, the p-value is 1.6911233892144742 × 10^-17, which is far below the threshold of 0.05. Since the p-value is smaller than the threshold, the current data distribution is significantly different from the reference distribution, so the result is DRIFT.
+
+A real-world change that could cause the brightness shift is a change in image capture conditions, such as different lighting, shadows, camera settings, exposure levels, weather conditions, or a new camera being used to collect images.
+
+Labels are needed to check accuracy because accuracy measures whether the model's predictions match the true classes. Drift detection only indicates that the input data distribution has changed; without the correct labels (ground truth), we cannot determine whether the model's predictions are still correct or whether performance has degraded.

@@ -27,10 +27,12 @@ def image_features(folder: Path) -> pd.DataFrame:
 def run_monitoring(reference_folder: Path, current_folder: Path, output: Path) -> dict:
     reference = image_features(reference_folder)
     batch = image_features(current_folder)
-
-    # TODO 3
-    raise NotImplementedError("Complete TODO 3 first.")
-
+    
+    #TODO 3
+    snapshot = Report(metrics=[DataDriftPreset()]).run(
+        current_data=batch,
+        reference_data=reference,
+    )
     # Read the preset's results for the single feature in these reports.
     metrics = snapshot.dict()["metrics"]
     counts = next(item for item in metrics if item["metric_name"].startswith("DriftedColumnsCount("))
