@@ -41,37 +41,44 @@ The model version is included in the prediction response to provide traceability
 
 ### Checkpoint 3 · Evidence
 
-- Local branch:
-- Local commit SHA:
+- Local branch: `main`
+- Local commit SHA: `a6f795cc0718245619cb9ac8d57e2680670911ad`
 - Local API test count:
 - Actions run source (`main`, `PULL REQUEST` or `UNAVAILABLE`):
-- Actions run URL:
-- `tests` job status:
-- `docker-build` job status:
-- Container smoke result or first failed CI step:
+- Actions run URL: https://github.com/UellaAdjoyi/ai53-leaf-phase2/actions/runs/47348154735
+- `tests` job status: Succeed
+- `docker-build` job status: PASS
+- Container smoke result or first failed CI step: PASS
 
 For the two job statuses, use `PASS`, `FAIL`, `PENDING`, `SKIPPED`, `CANCELLED` or `UNAVAILABLE`. Use `SKIPPED` when Actions shows that a job was skipped. Use `UNAVAILABLE` for missing CI evidence.
 
 ### Question 3 · Explanation
 
 Answer:
+The needs: tests setting ensures that the docker-build job runs only after the tests job succeeds. This acts as a quality gate and prevents building a container from failing code.
+
+We check the run on main after merging the pull request because main is the production source of truth. Confirming a successful run on main verifies that the final merged code passes all CI checks and is ready for deployment.
 
 ## Milestone 4 · Verify a staging release
 
 ### Checkpoint 4 · Evidence
 
-- Mode (`RENDER` or `LOCAL`):
-- Target URL:
-- Tested commit SHA:
-- Expected model version from Checkpoint 1:
-- Observed model version from `/ready` (`UNAVAILABLE` if it returned none):
-- Smoke check result (`PASS` or `FAIL`):
+- Mode (`RENDER` or `LOCAL`):LOCAL
+- Target URL: https://ai53-leaf-phase2.onrender.com
+- Tested commit SHA: `a6f795cc0718245619cb9ac8d57e2680670911ad`
+- Expected model version from Checkpoint 1: `phase1-reference-v1`
+- Observed model version from `/ready` (`UNAVAILABLE` if it returned none): `phase1-reference-v1`
+- Smoke check result (`PASS` or `FAIL`): `PASS`
 - First error, if any:
 - Earlier Render attempt, if switching to local (URL if available and reason for switching):
 
 ### Question 4 · Explanation
 
 Answer:
+
+No, I would not approve the deployment. A 200 OK response from /health only indicates that the application is running and responding to requests. If /predict returns an unexpected model version, it suggests that the wrong model may have been loaded or deployed.
+
+The first thing I would check is which model artifact was deployed and whether the configured model version matches the expected version. I would then review the deployment configuration, environment variables, startup logs, and build artifacts to verify that the correct model was packaged and loaded by the application.
 
 ## Milestone 5 · Compare input distributions
 
