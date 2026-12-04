@@ -2,7 +2,12 @@ name: Leaf API CI
 
 # TODO 2a - Use pull requests into main and pushes to main.
 on:
-  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
