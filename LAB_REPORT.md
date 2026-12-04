@@ -6,25 +6,36 @@ At each milestone, copy the observed results under **Checkpoint**, then answer t
 
 ### Checkpoint 1 · Evidence
 
-- GitHub repository URL:
-- Expected model version:
-- Three class labels:
-- First pushed commit SHA:
+- GitHub repository URL: `https://github.com/UellaAdjoyi/ai53-leaf-phase2 `
+- Expected model version: `phase1-reference-v1`
+- Three class labels: `angular_leaf_spot`, `bean_rust`, `healthy`
+- First pushed commit SHA: `b2e135cd02b8025f548230e9a6496f51b272c911`
 
 ### Question 1 · Explanation
 
-Answer:
+Answer: The model version identifies the specific version of the trained model that is being used for predictions. it allows us to know which model was deployed and helps with traceability.
+
+The Git SHA identifies a specific commit in the repository. It represents the exact snapshot of the project files in a unique way at the time of the commit.
 
 ## Milestone 2 · Serve predictions with FastAPI
 
 ### Checkpoint 2 · Evidence
 
-- Final API test count after TODO 1:
+- Final API test count after TODO 1: {
+  "label": "angular_leaf_spot",
+  "confidence": 0.5016346573829651,
+  "model_version": "phase1-reference-v1"
+}
 - Browser prediction JSON for `data/current/leaf-01.jpg` (`UNAVAILABLE` and the error shown if the page gives no prediction):
 
 ### Question 2 · Explanation
 
 Answer:
+The /health checks whether the application is running and able to respond to requests. It does not verify that all required resources are available.
+
+The /read performs additional checks to ensure the service is actually ready to serve predictions, including confirming that the machine learning model has been loaded successfully and is available for inference.
+
+The model version is included in the prediction response to provide traceability.
 
 ## Milestone 3 · Run tests and build in GitHub Actions
 
